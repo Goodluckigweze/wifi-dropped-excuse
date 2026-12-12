@@ -1,14 +1,13 @@
-from pathlib import Path
+import os
 
-ENTRY = "I dropped your 9 a.m. job interview on purpose: I'm still SarahsApartment, and this morning her old laptop tried to reconnect from the parking lot for the third day."
+LINE = "I dropped you on purpose: Daniel's phone auto-joined from your driveway for the 9th night, and I'd rather blink red than let him in with your password."
 
+assert len(LINE) <= 200, "over the 200-character cap"
+assert LINE.isascii(), "entry must be pure ASCII"
 
-def main() -> None:
-    output_dir = Path("/output")
-    output_dir.mkdir(parents=True, exist_ok=True)
-    (output_dir / "entry.txt").write_text(ENTRY, encoding="ascii")
-    print(ENTRY)
+os.makedirs("/output", exist_ok=True)
+with open("/output/entry.txt", "w", encoding="ascii") as f:
+    f.write(LINE + "\n")
 
-
-if __name__ == "__main__":
-    main()
+print(LINE)
+print(f"{len(LINE)} characters")
